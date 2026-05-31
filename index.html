@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Hub | Share Your World</title>
+    
+    <!-- Meta SEO Tags -->
+    <meta name="description" content="Create your own polished personal profile page. Present your social links, showcase your image gallery, and customize your look in real-time.">
+    <meta name="keywords" content="linktree, bio link, instagram portfolio, personal hub, design card">
+    <meta name="author" content="Antigravity AI">
+    
+    <!-- Professional Icon Library (Font Awesome 6) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Top Header Actions -->
+    <div class="header-actions">
+        <!-- Edit Mode Toggle Button -->
+        <button id="toggle-edit-btn" class="action-btn" title="Toggle Edit Mode" aria-label="Toggle Edit Mode">
+            <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+        
+        <div class="action-group">
+            <!-- Theme Toggle -->
+            <button id="toggle-theme-btn" class="action-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            
+            <!-- Open Customizer Drawer -->
+            <button id="toggle-panel-btn" class="action-btn" title="Customizer Settings" aria-label="Open Customizer Settings">
+                <i class="fa-solid fa-sliders"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Profile Container -->
+    <main class="app-container">
+        
+        <!-- Profile Header Component -->
+        <header class="profile-header">
+            <!-- Circular Avatar wrapper -->
+            <div class="profile-avatar-container">
+                <img id="profile-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%236366f1'/><text x='50%' y='55%' font-family='sans-serif' font-size='32' fill='white' text-anchor='middle' font-weight='bold'>ME</text></svg>" alt="Profile Picture" class="profile-avatar">
+                <div id="avatar-edit-trigger" class="avatar-edit-overlay">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Upload</span>
+                </div>
+            </div>
+            
+            <!-- Profile Name & Handle Info -->
+            <div class="profile-names">
+                <h1 id="profile-display-name-text" class="profile-display-name inline-editable" data-edit-field="displayName">Alex Rivers</h1>
+                <span id="profile-username-text" class="profile-username inline-editable" data-edit-field="username">@alexrivers</span>
+            </div>
+            
+            <!-- Bio description -->
+            <p id="profile-bio-text" class="profile-bio inline-editable" data-edit-field="bio">Digital Artist & Creative Developer. Designing interfaces that feel alive. Welcome to my personal hub!</p>
+        </header>
+
+        <!-- Social Links List Container -->
+        <section class="links-section">
+            <div id="links-container">
+                <!-- Javascript will render social links here dynamically -->
+            </div>
+        </section>
+
+        <!-- Image Gallery Container -->
+        <section class="gallery-section">
+            <h2 class="section-title">
+                <i class="fa-solid fa-images"></i> Showcase Gallery
+            </h2>
+            
+            <!-- Drag & Drop Uploader (Only visible in edit mode) -->
+            <div id="gallery-dropzone" class="gallery-upload-dropzone">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Drag & Drop images here</span>
+                <p>or click to browse from your device (Max 2MB per image)</p>
+            </div>
+            
+            <!-- Responsive Grid for Images -->
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- Javascript will render uploaded gallery items here dynamically -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            Powered by <a href="#" id="footer-logo">Personal Hub</a> © 2026
+        </footer>
+        
+    </main>
+
+    <!-- Side-panel Control Drawer (Customizer) -->
+    <aside id="customizer-panel" class="customizer-panel">
+        <div class="customizer-header">
+            <h2><i class="fa-solid fa-sliders"></i> Profile Settings</h2>
+            <button id="customizer-close-btn" class="customizer-close" title="Close Settings">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        
+        <div class="customizer-body">
+            
+            <!-- Mode Switch Banner -->
+            <div class="form-group" style="padding: 12px; background: rgba(var(--accent-color-rgb), 0.08); border-radius: var(--border-radius-sm); margin-bottom: -10px;">
+                <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; width: 100%;">
+                    <span style="font-weight: 700; color: var(--text-primary); font-size: 13px;">Enable Edit Mode</span>
+                    <input type="checkbox" id="edit-mode-checkbox" style="width: 18px; height: 18px; accent-color: var(--accent-color);">
+                </label>
+            </div>
+
+            <!-- Profile Info Settings -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Profile Info</div>
+                
+                <div class="form-group">
+                    <label for="input-display-name">Display Name</label>
+                    <input type="text" id="input-display-name" class="form-input" placeholder="Display Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="input-username">Username Handle</label>
+                    <input type="text" id="input-username" class="form-input" placeholder="@handle">
+                </div>
+                
+                <div class="form-group">
+                    <label for="input-bio">Bio / Description</label>
+                    <textarea id="input-bio" class="form-input" placeholder="A short bio about yourself..." rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Theme Styling Picker -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Aesthetics & Accent</div>
+                <div class="form-group">
+                    <label>Choose Accent Color</label>
+                    <div class="color-picker-container">
+                        <!-- Presets -->
+                        <div class="preset-color" style="background-color: #6366f1;" data-color="#6366f1"></div> <!-- Indigo -->
+                        <div class="preset-color" style="background-color: #ec4899;" data-color="#ec4899"></div> <!-- Pink -->
+                        <div class="preset-color" style="background-color: #10b981;" data-color="#10b981"></div> <!-- Emerald -->
+                        <div class="preset-color" style="background-color: #f59e0b;" data-color="#f59e0b"></div> <!-- Amber -->
+                        <div class="preset-color" style="background-color: #ef4444;" data-color="#ef4444"></div> <!-- Red -->
+                        <div class="preset-color" style="background-color: #06b6d4;" data-color="#06b6d4"></div> <!-- Cyan -->
+                        <div class="preset-color" style="background-color: #8b5cf6;" data-color="#8b5cf6"></div> <!-- Violet -->
+                        
+                        <!-- Custom Color Button -->
+                        <div class="custom-color-btn" title="Choose custom color">
+                            <i class="fa-solid fa-eye-dropper" style="color: white; font-size: 11px;"></i>
+                            <input type="color" id="input-custom-color" value="#6366f1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Links Manager -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Manage Social Links</div>
+                
+                <!-- Link Manager List with Drag handles -->
+                <div id="sidebar-links-list" class="sidebar-links-list">
+                    <!-- Javascript will render editable sidebar links here -->
+                </div>
+                
+                <!-- Add New Link Drawer Subform -->
+                <div class="add-link-form">
+                    <h3>Add New Link</h3>
+                    <div class="form-group">
+                        <input type="text" id="add-link-title" class="form-input" placeholder="Platform Name (e.g., YouTube)">
+                    </div>
+                    <div class="form-group">
+                        <input type="url" id="add-link-url" class="form-input" placeholder="https://youtube.com/c/...">
+                    </div>
+                    <button type="button" id="submit-new-link" class="add-link-btn">
+                        <i class="fa-solid fa-plus"></i> Add Link
+                    </button>
+                </div>
+            </div>
+
+            <!-- JSON Data Export & Import -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Backup & Restore</div>
+                <div class="sync-btn-container">
+                    <button id="export-json-btn" class="sync-btn" title="Download setup as JSON">
+                        <i class="fa-solid fa-file-export"></i> Export JSON
+                    </button>
+                    <button id="import-json-btn-trigger" class="sync-btn" title="Upload setup from JSON file">
+                        <i class="fa-solid fa-file-import"></i> Import JSON
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </aside>
+
+    <!-- Full-Screen Gallery Lightbox Backdrop -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
+        <div class="lightbox-content">
+            <button id="lightbox-close-btn" class="lightbox-close" aria-label="Close image lightbox">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Fullscreen view">
+        </div>
+    </div>
+
+    <!-- Hidden Input Hooks for File System Uploads -->
+    <input type="file" id="avatar-file-input" accept="image/*">
+    <input type="file" id="gallery-file-input" accept="image/*" multiple>
+    <input type="file" id="import-json-input" accept=".json">
+
+    <!-- Toast Notification Indicator -->
+    <div id="toast" class="toast" role="alert">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-text">Changes saved!</span>
+    </div>
+
+    <!-- Web Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
